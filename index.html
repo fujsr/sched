@@ -237,6 +237,25 @@ body:after{width:380px;height:380px;left:-160px;top:38%;background:#22b3a2;opaci
 dialog,.pop{background:rgba(255,255,255,.92);backdrop-filter:saturate(170%) blur(20px);-webkit-backdrop-filter:saturate(170%) blur(20px)}
 dialog::backdrop{background:rgba(4,30,31,.48)}
 @media(max-width:640px){.logo-tile{width:62px;height:62px;min-width:62px;padding:6px}.top{gap:10px}}
+/* Refined palette: soften the bright cream and give the glass surfaces more depth. */
+:root,:root[data-theme="dark"]{--surface:rgba(226,216,201,.76);--surface2:rgba(211,198,180,.58);--line:rgba(255,246,232,.68)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--surface:rgba(226,216,201,.76);--surface2:rgba(211,198,180,.58);--line:rgba(255,246,232,.68)}}
+body{background:#0f3d3e linear-gradient(165deg,#082d2f 0%,#0f4546 30%,#286b65 55%,#bd8065 82%,#d2ad95 100%) fixed}
+.card{background:rgba(226,216,201,.76);border-color:rgba(255,246,232,.68);box-shadow:0 14px 42px rgba(4,35,36,.26),inset 0 1px 0 rgba(255,246,232,.58)}
+.btn{background:rgba(226,216,201,.82);border-color:rgba(255,246,232,.74)}
+.btn:hover{background:rgba(236,226,211,.92)}
+.brushbar{background:rgba(15,61,62,.10);border-bottom-color:rgba(15,61,62,.16)}
+.who{background:rgba(211,198,180,.36)}
+.who:hover,.dh:hover{background:rgba(236,226,211,.60)}
+.cell.unset{background:rgba(211,198,180,.52)}
+.cov{background:rgba(15,61,62,.10)}
+/* High-contrast staff names against the warm glass background. */
+.who{background:rgba(15,61,62,.88);border:1px solid rgba(255,255,255,.26);box-shadow:0 3px 10px rgba(4,35,36,.14)}
+.who:hover{background:rgba(8,45,47,.96)}
+.who b{color:#fff;font-size:14px;font-weight:800;letter-spacing:.005em;text-shadow:0 1px 2px rgba(0,0,0,.18)}
+.who span{color:rgba(255,255,255,.88)}
+.who .av{background:rgba(255,255,255,.18)!important;border:1px solid rgba(255,255,255,.3)}
+dialog,.pop{background:rgba(235,226,213,.96)}
 </style>
 <div class="app" id="app">
   <div class="top">
