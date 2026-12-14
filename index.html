@@ -764,7 +764,7 @@ function paint(c,batch,viaDrag){
   if(i.k==='closed'||i.k==='holiday'){toast('That day is closed. Click the date to open it.');return}
   if(i.k==='leave'){toast('On leave. Change it from the Leave button.');return}
   var val=S.brush==='erase'?null:S.brush;
-  if(viaDrag&&val!=='off'&&val!==null)val=automaticHalfDayShift(staffById(sid),d,val);
+  if(val!=='off'&&val!==null)val=automaticHalfDayShift(staffById(sid),d,val);
   if(val!=='off'&&val!==null&&!shiftById(val))return;
   if(setCell(sid,d,val,batch))updateCell(c);
 }
