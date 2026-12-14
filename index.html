@@ -419,7 +419,7 @@ dialog,.pop{background:rgba(235,226,213,.96)}
     <div class="field"><span class="l">Team · regular shift · default half-day weekday</span><div class="list" id="setStaff"></div>
       <button class="btn sm" id="addStaff" type="button" style="align-self:flex-start">Add person</button></div>
     <div class="field"><span class="l">Half-day shifts</span><div class="list" id="setHalfDays"></div>
-      <p style="margin:0;color:var(--muted);font-size:12px">Set each executive’s usual half-day weekday below. When you drag a Morning or Afternoon shift onto that weekday, the matching half-day is assigned automatically. Choose each half-day colour here, just like regular shifts. Click a single cell to override it. Use Swap to exchange days for the same executive.</p></div>
+      <p style="margin:0;color:var(--muted);font-size:12px">Set each executive’s usual half-day weekday below. Whenever you apply a Morning or Afternoon shift, the matching half-day is assigned automatically on that weekday. Choose each half-day colour here, just like regular shifts. Click a single cell to override it. Use Swap to exchange days for the same executive.</p></div>
     <div class="field"><span class="l">Other shifts</span><div class="list" id="setShifts"></div>
       <button class="btn sm" id="addShift" type="button" style="align-self:flex-start">Add shift</button></div>
     <div class="row2">
@@ -838,7 +838,13 @@ function openPop(anchor,title,items){
 function rowMenu(who){
   var st=staffById(who.dataset.staff);if(!st)return;
   function fill(val,msg){
-    var batch=[];editableDates().forEach(function(d){var k=cellInfo(st,d).k;if(k==='closed'||k==='holiday'||k==='leave'||isProtectedHalfDay(st,d))return;setCell(st.id,d,val,batch)});
+    var batch=[];
+    editableDates().forEach(function(d){
+      var k=cellInfo(st,d).k;
+      if(k==='closed'||k==='holiday'||k==='leave'||isProtectedHalfDay(st,d))return;
+      var dayVal=(val!=='off'&&val!==null)?automaticHalfDayShift(st,d,val):val;
+      setCell(st.id,d,dayVal,batch);
+    });
     commit(batch,msg);
   }
   var items=S.cfg.shifts.map(function(s){return {label:s.label,small:s.start+'–'+s.end,fn:function(){fill(s.id,st.name.split(' ')[0]+': whole week set to '+s.label)}}});
