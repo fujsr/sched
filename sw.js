@@ -1,4 +1,4 @@
-const VERSION = "staff-schedule-v2.0";
+const VERSION = "staff-schedule-v3.0";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -11,7 +11,10 @@ const APP_SHELL = [
   "./apple-touch-icon.png",
   "./favicon-32.png",
   "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js",
-  "https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"
+  "https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js",
+  "https://www.gstatic.com/firebasejs/13.5.1/firebase-app-compat.js",
+  "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth-compat.js",
+  "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore-compat.js"
 ];
 
 self.addEventListener("install", event => {
@@ -70,6 +73,9 @@ self.addEventListener("fetch", event => {
 
   // Never let the worker cache itself
   if (sameOrigin && url.pathname.endsWith("/sw.js")) return;
+
+  // Live rota data and sign-in (Firebase) must go straight to the network, never the cache
+  if (url.hostname.endsWith(".googleapis.com") && url.hostname !== "fonts.googleapis.com") return;
 
   // Pages: network first, bypassing the HTTP cache, cached copy when offline
   if (req.mode === "navigate") {
